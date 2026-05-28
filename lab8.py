@@ -28,7 +28,7 @@ def question(filename):
 # Назва спільного текстового файлу
 f1 = 'lab8_answers_questions.txt'
 
-# --- СТАРТ РОБОТИ СТУДЕНТКИ 1 ---
+"""# --- СТАРТ РОБОТИ СТУДЕНТКИ 1 ---
 # Створення файлу та внесення першого запитання
 f1w = openn(f1, 'w') # 'w' створює новий чистий файл для початку проекту
 
@@ -41,4 +41,38 @@ if f1w != None:
     else: 
         print('Question was added to the file!')
     finally:
-        f1w.close()
+        f1w.close()""" #закоментовуємо для роботи студентки 2
+
+#__________________________________________________________________
+# Частина 2: Програмний код дописала Студентка 2 (Литвиненко Анастасія)
+#__________________________________________________________________
+
+def answer(filename):
+    print('Enter your answer (to finish, press Enter on an empty line): ')
+    lines = []
+    while True:
+        line = input()
+        if line == "": 
+            break
+        lines.append(line)
+    
+    full_answer = "\n".join(lines)
+    filename.write('ANSWER:\n' + full_answer + '\n\n')
+
+
+# --- СТАРТ РОБОТИ СТУДЕНТКИ 2 ---
+# (Перед запуском цієї частини закоментовуємо блок Студентки 1 вище)
+
+f1w = openn(f1, 'a') # 'a' — режим ДОПИСУ в кінець файлу, щоб не стерти Студентку 1
+
+if f1w != None:
+     try:
+         inditification(f1w)
+         answer(f1w)
+         question(f1w) # Студентка 2 ставить питання для Студента 3
+     except Exception:
+         print('Error with editing file')
+     else:
+         print('\nAnswer and question were added to the file!!')
+     finally:
+         f1w.close()
